@@ -4,10 +4,154 @@ import { scenes } from "./Experience";
 
 export const slideAtom = atom(0);
 
+const HeroContent = ({ scene }) => (
+  <div className="flex flex-col items-center gap-4">
+    <h1 className="text-5xl md:text-7xl font-extrabold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+      {scene.name}
+    </h1>
+    <p className="text-xl md:text-2xl text-gray-600 font-semibold">
+      {scene.subtitle}
+    </p>
+    <p className="text-base text-gray-500 max-w-md">
+      {scene.description}
+    </p>
+    <div className="flex gap-4 mt-4">
+      <a
+        href="https://www.linkedin.com/in/ismailkhalil1/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pointer-events-auto px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-colors text-sm font-semibold flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+   <a
+        href="#"
+        download
+        className="pointer-events-auto px-6 py-3 bg-gray-800 text-white rounded-full hover:bg-gray-900 transition-colors text-sm font-semibold flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Download CV
+      </a>
+    </div>
+  </div>
+);
+
+const ExperienceContent = () => (
+  <div className="absolute left-0 top-0 bottom-0 w-[55%] flex pointer-events-auto">
+    {/* Timeline line */}
+    <div className="relative flex flex-col items-center ml-10 md:ml-16 mr-6">
+      <div className="w-0.5 h-full bg-indigo-300/60 absolute top-0" />
+      <div className="relative z-10 w-4 h-4 rounded-full bg-indigo-500 border-2 border-white shadow-md mt-[28%]" />
+      <div className="flex-1" />
+      <div className="relative z-10 w-4 h-4 rounded-full bg-indigo-400 border-2 border-white shadow-md mb-[28%]" />
+    </div>
+
+    {/* Cards */}
+    <div className="flex flex-col gap-8 flex-1 pr-8 justify-center">
+      <div className="bg-white/85 backdrop-blur-sm rounded-2xl p-10 shadow-lg border border-gray-100/80 text-left">
+        <div className="flex justify-between items-start gap-4 mb-4">
+          <div>
+            <p className="font-bold text-gray-800 text-xl">Amazon Web Services</p>
+            <p className="text-indigo-600 text-base font-semibold mt-1">Software Systems Engineer · S3</p>
+          </div>
+          <span className="text-sm text-gray-400 whitespace-nowrap mt-1">Aug 2025 – Present</span>
+        </div>
+        <p className="text-base text-gray-500 leading-relaxed mb-5">
+          Building services for worldwide infrastructure host patching within the S3 Org, ensuring fleet reliability at global scale.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {["Java", "Typescript", "AWS", "Distributed Systems", "Linux"].map((tag) => (
+            <span key={tag} className="text-sm bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-medium">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="bg-white/85 backdrop-blur-sm rounded-2xl p-10 shadow-lg border border-gray-100/80 text-left">
+        <div className="flex justify-between items-start gap-4 mb-4">
+          <div>
+            <p className="font-bold text-gray-800 text-xl">Holland & Barrett</p>
+            <p className="text-indigo-600 text-base font-semibold mt-1">Software Engineer</p>
+          </div>
+          <span className="text-sm text-gray-400 whitespace-nowrap mt-1">Sep 2022 – Aug 2025</span>
+        </div>
+        <p className="text-base text-gray-500 leading-relaxed mb-5">
+          Built and maintained a 3D store visualisation platform used by thousands of colleagues to plan store layouts worldwide.
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {["React", "Three.js", "TypeScript", "WebGL", "3D Visualisation"].map((tag) => (
+            <span key={tag} className="text-sm bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full font-medium">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+);
+
+const ContactContent = () => (
+  <div className="flex flex-col items-center gap-5">
+    <h2 className="text-3xl md:text-4xl font-extrabold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+      Get In Touch
+    </h2>
+    <p className="text-base text-gray-500 max-w-md">
+      Always open to new opportunities and interesting conversations.
+    </p>
+    <div className="flex flex-col sm:flex-row gap-3 mt-2">
+      <a
+        href="mailto:[email]"
+        className="pointer-events-auto px-6 py-3 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-colors text-sm font-semibold flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        Email Me
+      </a>
+      <a
+        href="https://www.linkedin.com/in/ismailkhalil1/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pointer-events-auto px-6 py-3 border-2 border-indigo-600 text-indigo-600 rounded-full hover:bg-indigo-50 transition-colors text-sm font-semibold flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+      <a
+        href="#"
+        download
+        className="pointer-events-auto px-6 py-3 bg-gray-800 text-white rounded-full hover:bg-gray-900 transition-colors text-sm font-semibold flex items-center gap-2"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-4 h-4">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+        </svg>
+        Download CV
+      </a>
+    </div>
+  </div>
+);
+
+const SlideContent = ({ scene }) => {
+  if (scene.section === "hero") return <HeroContent scene={scene} />;
+  if (scene.section === "contact") return <ContactContent />;
+  return null;
+};
+
+const NAV_LABELS = ["Home", "Experience", "Contact"];
+
 export const Overlay = () => {
   const [slide, setSlide] = useAtom(slideAtom);
   const [displaySlide, setDisplaySlide] = useState(slide);
   const [visible, setVisible] = useState(false);
+
   useEffect(() => {
     setTimeout(() => {
       setVisible(true);
@@ -21,115 +165,93 @@ export const Overlay = () => {
       setVisible(true);
     }, 2600);
   }, [slide]);
+
   return (
-    <>
-      <div
-        className={`fixed z-10 top-0 left-0 bottom-0 right-0 flex flex-col justify-between pointer-events-none text-black ${
-          visible ? "" : "opacity-0"
-        } transition-opacity duration-1000`}
-      >
+    <div
+      className={`fixed z-10 top-0 left-0 bottom-0 right-0 flex flex-col justify-between pointer-events-none text-black ${
+        visible ? "" : "opacity-0"
+      } transition-opacity duration-1000`}
+    >
+      {/* Top nav */}
+      <nav className="flex items-center justify-between px-8 pt-6">
+        <p className="text-lg font-extrabold bg-gradient-to-r from-purple-600 to-indigo-600 bg-clip-text text-transparent">
+          IK
+        </p>
+        <div className="flex gap-6">
+          {NAV_LABELS.map((label, i) => (
+            <button
+              key={label}
+              onClick={() => setSlide(i)}
+              className={`pointer-events-auto text-sm font-semibold transition-colors ${
+                slide === i
+                  ? "text-indigo-600"
+                  : "text-gray-400 hover:text-gray-600"
+              }`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </nav>
+
+      {/* Arrow navigation */}
+      <div className="absolute z-20 top-0 bottom-0 left-0 right-0 flex items-center justify-between p-4 pointer-events-none">
         <svg
-          className="w-40 mx-auto mt-8"
-          viewBox="0 0 342 35"
+          onClick={() =>
+            setSlide((prev) => (prev > 0 ? prev - 1 : scenes.length - 1))
+          }
           xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={1.5}
+          stroke="currentColor"
+          className="w-10 h-10 pointer-events-auto hover:opacity-60 transition-opacity cursor-pointer"
         >
           <path
-            d="M0 .1a9.7 9.7 0 0 0 7 7h11l.5.1v27.6h6.8V7.3L26 7h11a9.8 9.8 0 0 0 7-7H0zm238.6 0h-6.8v34.8H263a9.7 9.7 0 0 0 6-6.8h-30.3V0zm-52.3 6.8c3.6-1 6.6-3.8 7.4-6.9l-38.1.1v20.6h31.1v7.2h-24.4a13.6 13.6 0 0 0-8.7 7h39.9v-21h-31.2v-7h24zm116.2 28h6.7v-14h24.6v14h6.7v-21h-38zM85.3 7h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zm0 13.8h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zm0 14.1h26a9.6 9.6 0 0 0 7.1-7H78.3a9.6 9.6 0 0 0 7 7zM308.5 7h26a9.6 9.6 0 0 0 7-7h-40a9.6 9.6 0 0 0 7 7z"
-            fill="currentColor"
-          ></path>
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18"
+          />
         </svg>
-        <div className="absolute top-0 bottom-0 left-0 right-0 flex-1 flex items-center justify-between p-4">
-          <svg
-            onClick={() =>
-              setSlide((prev) => (prev > 0 ? prev - 1 : scenes.length - 1))
-            }
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="w-10 h-10 pointer-events-auto hover:opacity-60 transition-opacity cursor-pointer"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M6.75 15.75L3 12m0 0l3.75-3.75M3 12h18"
-            />
-          </svg>
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="currentColor"
-            className="w-10 h-10 pointer-events-auto hover:opacity-60 transition-opacity cursor-pointer"
-            onClick={() =>
-              setSlide((prev) => (prev < scenes.length - 1 ? prev + 1 : 0))
-            }
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
-            />
-          </svg>
-        </div>
-        <div className="bg-gradient-to-t from-white/90 pt-20 pb-10 p-4 flex items-center flex-col text-center">
-          <h1 className="text-5xl font-extrabold">
-            {scenes[displaySlide].name}
-          </h1>
-          <p className="text-opacity-60 italic">
-            {scenes[displaySlide].description}
-          </p>
-          <div className="flex items-center gap-12 mt-10">
-            <div className="flex flex-col items-center">
-              <div className="flex gap-2 items-center">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="w-5 h-5"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"
-                  />
-                </svg>
-                <p className="font-semibold text-3xl">
-                  ${scenes[displaySlide].price.toLocaleString()}
-                </p>
-              </div>
-              <p className="text-sm opacity-80">After Federal Tax Credit</p>
-            </div>
-            <div className="flex flex-col items-center">
-              <div className="flex items-center gap-2">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="currentColor"
-                  className="w-6 h-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M21 10.5h.375c.621 0 1.125.504 1.125 1.125v2.25c0 .621-.504 1.125-1.125 1.125H21M4.5 10.5H18V15H4.5v-4.5zM3.75 18h15A2.25 2.25 0 0021 15.75v-6a2.25 2.25 0 00-2.25-2.25h-15A2.25 2.25 0 001.5 9.75v6A2.25 2.25 0 003.75 18z"
-                  />
-                </svg>
-                <p className="font-semibold text-3xl">
-                  {scenes[displaySlide].range}km
-                </p>
-              </div>
-              <p className="text-sm opacity-80">With one single charge</p>
-            </div>
-          </div>
-        </div>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={1.5}
+          stroke="currentColor"
+          className="w-10 h-10 pointer-events-auto hover:opacity-60 transition-opacity cursor-pointer"
+          onClick={() =>
+            setSlide((prev) => (prev < scenes.length - 1 ? prev + 1 : 0))
+          }
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+          />
+        </svg>
       </div>
-    </>
+
+      {/* Experience cards — positioned around the character */}
+      {scenes[displaySlide]?.section === "experience" && <ExperienceContent />}
+
+      {/* Bottom content area */}
+      <div className="bg-gradient-to-t from-white/90 pt-20 pb-10 p-4 flex items-center flex-col text-center">
+        <SlideContent scene={scenes[displaySlide]} />
+      </div>
+
+      {/* Slide dots */}
+      <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
+        {scenes.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setSlide(i)}
+            className={`pointer-events-auto w-2 h-2 rounded-full transition-all ${
+              slide === i ? "bg-indigo-600 w-6" : "bg-gray-300"
+            }`}
+          />
+        ))}
+      </div>
+    </div>
   );
 };

@@ -15,29 +15,29 @@ import { Scene } from "./Scene";
 
 export const scenes = [
   {
-    path: "models/cybertruck_scene.glb",
-    mainColor: "#f9c0ff",
-    name: "Cybertruck",
-    description:
-      "Better utility than a truck with more performance than a sports car",
-    price: 72000,
-    range: 660,
+    path: "models/HeroScene.glb",
+    mainColor: "#C0E6FF",
+    name: "Ismail Khalil",
+    subtitle: "Software Systems Engineer @ AWS",
+    description: "Building scalable infrastructure and interactive web experiences.",
+    animation: "wave",
+    section: "hero",
   },
   {
-    path: "models/model3_scene.glb",
-    mainColor: "#c0ffe1",
-    name: "Model 3",
-    description: "The car of the future",
-    price: 29740,
-    range: 576,
+    path: "models/Nothing.glb",
+    mainColor: "#C0C6FF",
+    name: "Experience",
+    description: "test1",
+    animation: "dance",
+    section: "experience",
   },
   {
-    path: "models/semi_scene.glb",
-    mainColor: "#ffdec0",
-    name: "Semi",
-    description: "The Future of Trucking",
-    price: 150000,
-    range: 800,
+    path: "models/Nothing.glb",
+    mainColor: "#D9C0FF",
+    name: "Contact",
+    description: "test2",
+    animation: "pointing",
+    section: "contact",
   },
 ];
 
