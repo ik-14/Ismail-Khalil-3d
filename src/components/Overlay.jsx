@@ -28,7 +28,7 @@ const HeroContent = ({ scene }) => (
         LinkedIn
       </a>
    <a
-        href="#"
+        href="/Ismail Khalil CV.pdf"
         download
         className="pointer-events-auto px-6 py-3 bg-gray-800 text-white rounded-full hover:bg-gray-900 transition-colors text-sm font-semibold flex items-center gap-2"
       >
@@ -126,7 +126,7 @@ const ContactContent = () => (
         LinkedIn
       </a>
       <a
-        href="#"
+        href="/Ismail Khalil CV.pdf"
         download
         className="pointer-events-auto px-6 py-3 bg-gray-800 text-white rounded-full hover:bg-gray-900 transition-colors text-sm font-semibold flex items-center gap-2"
       >
