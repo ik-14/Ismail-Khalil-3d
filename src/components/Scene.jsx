@@ -1,69 +1,17 @@
 import {
-  AccumulativeShadows,
-  Center,
   Environment,
-  Float,
   Lightformer,
   OrbitControls,
   PerspectiveCamera,
-  RandomizedLight,
   Sphere,
-  Text3D,
   useGLTF,
 } from "@react-three/drei";
 
 import * as THREE from "three";
-import { useEffect, useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useEffect } from "react";
 import { DEG2RAD } from "three/src/math/MathUtils";
 import { IsmailModel } from "../models/IsmailModel";
 
-const FONT_URL = "/fonts/Inter_Bold.json";
-
-const SECTION_STYLES = {
-  hero: { color: "#1e3a5f", position: [0, 2.4, -1.5], size: 0.5 },
-  experience: { color: "#312e81", position: [0, 2.6, -1.5], size: 0.55 },
-  contact: { color: "#4c1d95", position: [0, 2.6, -1.5], size: 0.45 },
-};
-
-// const SceneTitle = ({ text, section }) => {
-//   const meshRef = useRef();
-//   const style = SECTION_STYLES[section];
-
-//   useFrame((state) => {
-//     if (meshRef.current) {
-//       meshRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.03;
-//     }
-//   });
-
-//   if (!style) return null;
-
-//   return (
-//     <Float floatIntensity={0.1} speed={1}>
-//       <group ref={meshRef} position={style.position}>
-//         <Center>
-//           <Text3D
-//             font={FONT_URL}
-//             size={style.size}
-//             height={0.12}
-//             curveSegments={12}
-//             bevelEnabled
-//             bevelThickness={0.02}
-//             bevelSize={0.01}
-//             bevelSegments={5}
-//           >
-//             {text}
-//             <meshStandardMaterial
-//               color={style.color}
-//               metalness={0.2}
-//               roughness={0.5}
-//             />
-//           </Text3D>
-//         </Center>
-//       </group>
-//     </Float>
-//   );
-// };
 
 export const Scene = ({ mainColor, path, animation = "idle", name, section, ...props }) => {
   const { scene } = useGLTF(path);
@@ -89,7 +37,7 @@ export const Scene = ({ mainColor, path, animation = "idle", name, section, ...p
           maxPolarAngle={DEG2RAD * 75}
           minDistance={3}
           maxDistance={7}
-          autoRotateSpeed={0.07}
+          autoRotateSpeed={0.15}
         />
         <primitive object={scene} scale={ratioScale} />
 

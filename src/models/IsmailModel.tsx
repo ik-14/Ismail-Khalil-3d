@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { useEffect, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import { useGraph } from "@react-three/fiber";
 import { useGLTF, useAnimations, useFBX } from "@react-three/drei";
 import { GLTF, SkeletonUtils } from "three-stdlib";
@@ -60,86 +60,107 @@ export function IsmailModel({ animation = "idle", ...props }: IsmailModelProps) 
     group
   );
 
-  // Secondary gestures to randomly pick from after the wave
-  const SECONDARY_GESTURES = ["pointing", "dance", "surprised"];
+  const FADE = 0.5;
+  const isGesture = useRef(true);
+  const idleTimer = useRef<ReturnType<typeof setTimeout>>();
+  const isFirstPlay = useRef(true);
+  const isSurprised = useRef(false);
+  const currentAnimation = useRef(animation);
+  currentAnimation.current = animation;
 
-  // Helper: play a clip once, resolve when done
-  const playOnce = (name: string): Promise<void> => {
-    return new Promise((resolve) => {
-      const action = actions[name];
-      if (!action) return resolve();
-      action.setLoop(THREE.LoopOnce, 1);
-      action.clampWhenFinished = true;
-      action.reset().fadeIn(0.01).play();
-      const onFinished = (e: THREE.Event) => {
-        if ((e as any).action !== action) return;
-        action.getMixer().removeEventListener("finished", onFinished);
-        action.fadeOut(0.3);
-        resolve();
-      };
-      action.getMixer().addEventListener("finished", onFinished);
-    });
-  };
+  // Starts the normal gesture→idle loop
+  const startGestureLoop = useCallback(() => {
+    const gesture = actions[currentAnimation.current];
+    const idle = actions["idle"];
+    if (!gesture || !idle) return;
 
-  // Helper: idle for a given duration
-  const idleFor = (ms: number): Promise<void> => {
-    return new Promise((resolve) => {
-      const idle = actions["idle"];
-      if (idle) idle.reset().fadeIn(0.01).play();
-      const t = setTimeout(() => {
-        if (idle) idle.fadeOut(0.3);
-        resolve();
-      }, ms);
-      // Store so we can cancel on unmount
-      sequenceTimer.current = t;
-    });
-  };
+    isSurprised.current = false;
+    isGesture.current = true;
+    gesture.setLoop(THREE.LoopOnce, 1);
+    gesture.clampWhenFinished = true;
+    gesture.reset().fadeIn(FADE).play();
+  }, [actions]);
 
-  const sequenceTimer = useRef<ReturnType<typeof setTimeout>>();
-  const sequenceActive = useRef(false);
+  const handleClick = useCallback(() => {
+    if (isSurprised.current) return; // already playing surprised
+    const surprised = actions["surprised"];
+    if (!surprised) return;
 
-  const runWaveSequence = async () => {
-    sequenceActive.current = true;
-    while (sequenceActive.current) {
-      await playOnce("wave");
-      if (!sequenceActive.current) break;
-      // Wait 3–6 seconds in idle
-      await idleFor(3000 + Math.random() * 3000);
-      if (!sequenceActive.current) break;
-      // Pick a random secondary gesture
-      const gesture = SECONDARY_GESTURES[Math.floor(Math.random() * SECONDARY_GESTURES.length)];
-      await playOnce(gesture);
-      if (!sequenceActive.current) break;
-      // Short idle pause before looping
-      await idleFor(2000 + Math.random() * 2000);
-    }
-  };
+    // Stop everything
+    isSurprised.current = true;
+    clearTimeout(idleTimer.current);
+    Object.values(actions).forEach((a) => a?.fadeOut(FADE));
+
+    // Play surprised once
+    surprised.setLoop(THREE.LoopOnce, 1);
+    surprised.clampWhenFinished = true;
+    surprised.reset().fadeIn(FADE).play();
+  }, [actions]);
 
   useEffect(() => {
-    if (animation === "wave") {
-      sequenceActive.current = false; // cancel any previous loop
-      // Small delay to let previous fadeOut settle
-      const t = setTimeout(() => runWaveSequence(), 100);
-      return () => {
-        sequenceActive.current = false;
-        clearTimeout(t);
-        clearTimeout(sequenceTimer.current);
-        Object.values(actions).forEach((a) => a?.fadeOut(0.2));
-      };
-    }
+    const gesture = actions[animation];
+    const idle = actions["idle"];
+    if (!gesture || !idle) return;
 
-    // Default: just play the animation as-is
-    sequenceActive.current = false;
-    clearTimeout(sequenceTimer.current);
-    const current = actions[animation];
-    if (!current) return;
-    current.reset().fadeIn(0.01).play();
-    return () => { current.fadeOut(0.2); };
-  }, [animation, actions]);
+    const getFade = () => {
+      if (isFirstPlay.current) {
+        isFirstPlay.current = false;
+        return 0.01;
+      }
+      return FADE;
+    };
+
+    const onFinished = (e: any) => {
+      const finishedAction = e.action;
+
+      // Surprised just ended → resume normal loop
+      if (isSurprised.current && finishedAction === actions["surprised"]) {
+        actions["surprised"]?.fadeOut(FADE);
+        startGestureLoop();
+        return;
+      }
+
+      // Normal gesture just ended → go to idle, then loop back
+      if (isGesture.current && finishedAction === gesture) {
+        gesture.fadeOut(FADE);
+        idle.reset().fadeIn(FADE).play();
+        idle.setLoop(THREE.LoopRepeat, Infinity);
+        isGesture.current = false;
+
+        idleTimer.current = setTimeout(() => {
+          idle.fadeOut(FADE);
+          isGesture.current = true;
+          gesture.setLoop(THREE.LoopOnce, 1);
+          gesture.clampWhenFinished = true;
+          gesture.reset().fadeIn(FADE).play();
+        }, 3000 + Math.random() * 3000);
+      }
+    };
+
+    const mixer = gesture.getMixer();
+    mixer.addEventListener("finished", onFinished);
+
+    // Kick off with the gesture
+    isSurprised.current = false;
+    isGesture.current = true;
+    gesture.setLoop(THREE.LoopOnce, 1);
+    gesture.clampWhenFinished = true;
+    gesture.reset().fadeIn(getFade()).play();
+
+    return () => {
+      mixer.removeEventListener("finished", onFinished);
+      clearTimeout(idleTimer.current);
+      Object.values(actions).forEach((a) => a?.fadeOut(0.2).stop());
+    };
+  }, [animation, actions, startGestureLoop]);
 
   return (
     <group ref={group} {...props} dispose={null}>
-      <group  rotation-x={-Math.PI / 2}>
+      {/* Invisible capsule hitbox for click detection */}
+      <mesh visible={false} onClick={handleClick} position={[0, 0.8, 0]} rotation-x={0}>
+        <capsuleGeometry args={[0.3, 1.2, 4, 8]} />
+      </mesh>
+      <group rotation-x={-Math.PI / 2}>
       <primitive object={nodes.Hips} />
       <skinnedMesh castShadow geometry={nodes.Wolf3D_Hair.geometry} material={materials.Wolf3D_Hair} skeleton={nodes.Wolf3D_Hair.skeleton} />
       <skinnedMesh castShadow geometry={nodes.Wolf3D_Outfit_Top.geometry} material={materials.Wolf3D_Outfit_Top} skeleton={nodes.Wolf3D_Outfit_Top.skeleton} />
