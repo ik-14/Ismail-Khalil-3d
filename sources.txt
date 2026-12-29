@@ -1,0 +1,143 @@
+Ismail’s desktop
+Sources and credits
+
+Personal story
+Ismail Khalil’s CV, LinkedIn profile and founder materials informed the career and project stories.
+https://www.linkedin.com/in/ismailkhalil1/
+https://www.linkedin.com/feed/update/urn:li:activity:7513656045324390400/
+
+Holland & Barrett describes its position in European health retail and its international store count.
+https://corporate.hollandandbarrett.com/about-us/international/
+
+The Whim and San Francisco stories link to Redwood Founders, The Bridge and Entrepreneurs First.
+https://www.redwoodfounders.org/
+https://www.join-thebridge.com/
+https://www.joinef.com/
+
+Photographs
+photos/school.webp was supplied by Ismail and dates to November 2021.
+photos/aws-08-27.webp, photos/aws-08-28.webp and photos/aws-12-05.webp are from Ismail’s 2025 office photographs.
+The first Holland & Barrett software engineering apprenticeship group
+Chelsie Foster, September 2022
+photos/apprentices.webp
+https://www.linkedin.com/feed/update/urn:li:activity:6978262969381961728/
+photos/first-day.jpg and photos/london-hub.jpg
+https://www.linkedin.com/feed/update/urn:li:activity:6975147436977577985/
+
+photos/portrait.jpg was the profile image uploaded by Ismail in December 2025. photos/bridge.jpg is the image from his October 2026 LinkedIn announcement. photos/hillside.webp is the April 2026 original.
+photos/barcelona-shoes.webp is from Ismail’s Barcelona album, June 2026.
+photos/whim.webp, photos/whim-meeting.webp and photos/whim-working.webp are from 4 July 2026. The group selfie matches the Whim album.
+
+Planogram AI
+Ismail’s personal project has its own editor. The small interactive shelf adapts its product data, store profiles and placement function for a single illustrated bay. It uses no Holland & Barrett software, store data or layouts.
+https://github.com/ik-14/retail-space-planning-ai
+
+Models and illustrations
+avatar/ismail.glb combines Ismail’s 3D portrait with the idle, wave, surprise and hip-hop dance clips from his previous portfolio.
+https://github.com/ik-14/Ismail-Khalil-3d
+
+The hand-modelled sneaker depicts the 2018 Union LA × Air Jordan 1 in Black Toe and Storm Blue. The two static renders are fallback/sneakers.png and fallback/blue.png. Nice Kicks and Soled Out provided visual references.
+https://www.nicekicks.com/union-looks-to-classic-late-80s-and-early-90s-jordan-apparel-for-new-collaboration/
+https://soledoutjc.com/products/air-jordan-1-retro-high-og-union-black-toe-2018-new-size-8
+
+The miniature shop, cutaway floor plan and fallback/store.png were created for this site. The floor plan illustrates Ismail’s work without showing an actual production layout. The boarding pass, AWS portrait window, desktop icons and favicon were also made for this site.
+
+Films and stills
+Whim supplied the founder film and burnt ramen outtake. The local video files were re-encoded for the site. Each clip has a matching poster frame.
+https://www.whiiim.co.uk/en
+
+films/team.mp4 and films/team.jpg
+https://www.whiiim.co.uk/landing/who-we-are.mp4
+
+films/ramen.mp4 and films/ramen.jpg
+https://www.whiiim.co.uk/landing/ismail-burnt-ramen.mp4
+
+films/ismail.jpg is the original Whim landing-page photograph.
+https://www.whiiim.co.uk/landing/ismail-burnt-ramen.jpeg
+
+films/boundry.mp4, films/robots.mp4 and their posters films/boundry.jpg and films/robots.jpg come from Boundry’s AI in Motion film.
+https://tryboundry.com/
+https://tryboundry.com/assets/boundry-ai-in-motion.mp4
+
+Reaction images
+These are unmodified, publicly viewable stills. The links identify the hosting pages and image files. Original authorship and reuse rights have not been verified.
+
+memes/monkey.jpg — Thinking Monkey, Gibraltar
+https://thememedex.com/meme/2405
+https://images.thememedex.com/memes/9e50af158e7ff48bbef27fb7c23a963e7900ff66a99c8af6a53d68d688b2a978-normalized-v1-2405-e093bce9-eb40-40a0-a4cd-3777c5b75948.jpg
+
+memes/sunshine.png — Sunshine and Rainbows, a static preview of the illustrated white hamster meme posted by UUnclesix7 on Tenor
+https://tenor.com/view/sunshine-and-rainbows-gif-17921702067049021381
+https://media.tenor.com/-LatE6TXP8UAAAAe/sunshine-and-rainbows.png
+
+memes/cat-at-computer.jpg — An orange cat studies an architectural drawing and looks back at the camera
+https://thememedex.com/meme/1881
+https://images.thememedex.com/memes/a81f3446b809d54ae0396e76bf74efd5e629bcf2d763ac6f506e499bf06aa78e-normalized-v1-1881-52263cef-29d2-45c3-9264-3c63dee2dc01.jpg
+
+memes/office-dog.jpg — I Have No Idea What I Am Doing, a husky at a computer
+https://imgflip.com/memetemplate/I-Have-No-Idea-What-I-Am-Doing
+https://imgflip.com/s/meme/I-Have-No-Idea-What-I-Am-Doing.jpg
+
+memes/polite-cat.jpg — Polite Cat
+https://imgflip.com/memetemplate/361013489/polite-cat
+https://i.imgflip.com/5yxrsh.jpg
+
+memes/tiny-laptop.jpg — A Syrian hamster working at a miniature laptop. The original photographer is unconfirmed.
+https://www.pinterest.com/pin/cute-syrian-hamster-working-from-home-on-a-laptop-in-2023--642044490648825142/
+https://i.pinimg.com/736x/9b/7f/70/9b7f70daf9d289075cb923bb2279cb7d.jpg
+
+Additional reaction images
+The links identify the hosting pages and their unmodified JPEGs. Original authorship and reuse permissions have not been verified.
+
+memes/thumbs-up.jpg — Smiling hamster with two thumbs up, hosted by Animal Planet Korea.
+https://m.animalplanet.co.kr/contents/?artNo=15549
+https://img.animalplanet.co.kr/news/2021/01/15/700/uq101crvzg45yy78l0n7.jpg
+
+memes/popcat.jpg — Pop Cat with an open mouth, hosted by Imgflip.
+https://imgflip.com/memetemplate/284017364/Pop-Cat
+https://i.imgflip.com/4p3h78.jpg
+
+memes/banana.jpg — Crying Banana Cat, hosted by Imgflip.
+https://imgflip.com/memetemplate/471874085/banana-cat
+https://i.imgflip.com/7sxwdh.jpg
+
+memes/cheems.jpg — Cheems in the evening sky, hosted by Imgflip.
+https://imgflip.com/memetemplate/248890407/Cheems
+https://i.imgflip.com/446l2f.jpg
+
+Fonts and rendering
+The site embeds the Latin variable WOFF2 files from Fontsource. All four fonts use the SIL Open Font License 1.1.
+
+Newsreader — Copyright 2020 The Newsreader Project Authors
+https://github.com/productiontype/Newsreader
+
+Plus Jakarta Sans — Copyright 2020 The Plus Jakarta Sans Project Authors
+https://github.com/tokotype/PlusJakartaSans
+
+JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors
+https://github.com/JetBrains/JetBrainsMono
+
+Caveat — Copyright 2014 The Caveat Project Authors
+https://github.com/googlefonts/caveat
+
+Three.js 0.176.0 — Copyright © 2010–2025 three.js authors, MIT License
+https://github.com/mrdoob/three.js
+
+The build includes the full Three.js and font licence texts in licenses.txt.
+
+Interaction references
+The portfolio uses Whim’s type families, video previews and personal outtakes.
+https://www.whiiim.co.uk/en
+Mat Voyce’s cursor interaction informed the optional photo trail.
+https://www.killerportfolio.com/by/mat-voyce
+Jackie Hu’s portfolio view switch helped inspire the separate desktop and reader.
+https://www.killerportfolio.com/by/jackie-hu
+
+Touch grass
+This patch is a new implementation of Ismail’s original wind and player interaction.
+The number of grass instances refers to his full KeyboardControls scene.
+https://github.com/ik-14/KeyboardControls/blob/main/src/components/wrappers/TerrainWrapper.jsx
+https://github.com/ik-14/KeyboardControls/blob/main/src/shaders/grassShader.jsx
+
+The basketball and factory drawing are original illustrations. The factory rate,
+detection delay and inspection count are fictional examples, not client measurements.

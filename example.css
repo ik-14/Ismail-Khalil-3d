@@ -1,0 +1,70 @@
+/* A small illustration and one control for the simulated factory example. */
+.art.example {
+  background: var(--grid), #f7f3e5;
+  padding: 14px 0;
+  color: #1c483c;
+}
+.art.example .factory-print {
+  width: min(90%, 388px);
+}
+.art.example svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(222px, 37svh);
+  margin: auto;
+}
+.art.example .factory-control {
+  margin: clamp(10px, 5cqw, 20px) auto 0;
+  width: 92%;
+  font: 480 13px/1.4 var(--mono);
+}
+.art.example label,
+.art.example .factory-limits {
+  display: flex;
+  justify-content: space-between;
+}
+.art.example label span {
+  font-weight: 700;
+}
+.art.example input {
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 34px;
+  accent-color: #bd451d;
+  cursor: ew-resize;
+}
+.art.example input:focus-visible {
+  outline: 2px solid #205bc9;
+  outline-offset: 1px;
+}
+.art.example .factory-limits {
+  font-size: 11px;
+  color: #58685d;
+}
+.art.example output {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 2px 9px;
+  margin-top: 12px;
+  font: 500 clamp(13px, 4.1cqw, 16px) / 1.25 var(--sans);
+  letter-spacing: -0.025em;
+}
+.art.example output b {
+  font: 550 clamp(28px, 9cqw, 38px) / 1 var(--serif);
+  letter-spacing: -0.05em;
+}
+@media (max-width: 820px) {
+  .art.example .factory-print {
+    width: min(92%, 320px);
+  }
+  .art.example svg {
+    max-height: min(170px, 25svh);
+  }
+  .art.example .factory-control {
+    margin-top: 8px;
+  }
+}

@@ -1,0 +1,176 @@
+.lawn {
+  width: 13.4%;
+  left: 43.3%;
+  top: 39cqw;
+  text-align: center;
+}
+.meadow {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  position: relative;
+  display: block;
+  touch-action: pan-y;
+  isolation: isolate;
+}
+.meadow canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(1px 6px 5px #36230924);
+}
+.lawn .caption {
+  font: 530 1.56cqw/1.1 var(--hand);
+  color: #395831;
+  transform: rotate(-4deg);
+  margin-top: -0.65cqw;
+}
+.lawn .caption svg {
+  width: 0.65em;
+  vertical-align: -0.18em;
+}
+.lawn:hover .caption {
+  color: #164321;
+}
+.art.grass {
+  background: var(--grid), #f5f5e9;
+  padding: 15px 0;
+}
+.art.grass .meadow {
+  width: min(97%, 92svh);
+  touch-action: none;
+  cursor: crosshair;
+}
+.art.grass canvas {
+  filter: drop-shadow(3px 13px 10px #43240025);
+}
+.wind,
+.wind label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.wind {
+  width: 95%;
+  gap: 6%;
+  margin-top: 10px;
+  color: #395831;
+  font: 450 12px/1.35 var(--mono);
+}
+.wind input {
+  width: 24cqw;
+  cursor: pointer;
+  accent-color: #3e7138;
+  margin: 0;
+  height: 38px;
+}
+.wind button {
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+dialog.notebook {
+  width: min(600px, 95vw);
+  background: #fffdf4;
+}
+.notebook .details {
+  display: block;
+}
+.pages {
+  display: flex;
+  gap: clamp(14px, 5vw, 30px);
+  justify-content: center;
+  font: 450 clamp(11px, 2.5vw, 13px) / 1.3 var(--mono);
+  color: #736955;
+  padding: 9px 6px 0;
+  border-bottom: var(--line);
+}
+.pages a {
+  min-height: 38px;
+}
+.pages [aria-current] {
+  color: #201e12;
+  box-shadow: 0 2px 0 #af572a;
+}
+.notepage {
+  background: var(--grid);
+  padding: clamp(26px, 5vw, 44px) clamp(20px, 5vw, 51px) 24px;
+}
+.notepage ul {
+  list-style: none;
+  padding-left: 23px;
+  margin-bottom: 0;
+}
+.notepage li {
+  position: relative;
+  margin: 0 0 1.1em;
+}
+.notepage li:before {
+  content: '✳';
+  position: absolute;
+  color: #bd512c;
+  font-size: 16px;
+  left: -23px;
+  top: 1px;
+  rotate: -8deg;
+}
+.notepage li a {
+  display: inline;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #0006;
+}
+.notepage .ending {
+  padding-top: 10px;
+}
+.notepage .hand {
+  font: 515 36px/1.2 var(--hand);
+  transform: rotate(-6deg);
+}
+.dribble {
+  position: relative;
+  float: right;
+  width: 25%;
+  margin: 10px 0 25px 21px;
+  display: block;
+}
+.dribble svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(1px 4px 1px #5133181a);
+}
+.dribble:before {
+  content: '';
+  position: absolute;
+  inset: 95% 11% -5%;
+  border-radius: 50%;
+  background: #69340624;
+  filter: blur(3px);
+}
+.dribble:after {
+  content: 'tap me';
+  position: absolute;
+  top: 103%;
+  left: 0;
+  width: 100%;
+  font: 540 19px var(--hand);
+  rotate: -5deg;
+}
+@media (max-width: 820px) {
+  .lawn {
+    top: 124cqw;
+    left: 37%;
+    width: 26%;
+  }
+  .lawn .caption {
+    margin-top: -1.1cqw;
+    font-size: 4cqw;
+  }
+  .art.grass .meadow {
+    width: min(90%, 44svh);
+  }
+  .wind {
+    margin-top: 0;
+  }
+}

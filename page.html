@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f6f1">
+<title>ismail khalil</title>
+<meta name="description" content="Ismail Khalil, a software engineer from South London. I learnt to code to buy trainers. Now I’m building Boundry.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 44'%3E%3Cg fill='white' stroke='black' stroke-width='3'%3E%3Cellipse cx='13' cy='22' rx='11' ry='18'/%3E%3Cellipse cx='35' cy='22' rx='11' ry='18'/%3E%3C/g%3E%3Cellipse cx='16' cy='26' rx='6' ry='9'/%3E%3Cellipse cx='38' cy='26' rx='6' ry='9'/%3E%3C/svg%3E">
+<style>/*FONTS*//*STYLES*/</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 20 20"><path d="M4 16 16 4M5 4h11v11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="play" viewBox="0 0 18 20"><path fill="currentColor" d="M2 2q0-2 2-1L17 9q2 1 0 2L4 19q-2 1-2-1Z"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3.6 9a9 9 0 1 1 1 8M3 3v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="spin" viewBox="0 0 28 22"><path d="M17 16.8c12-1.2 12-11-3-11-14 0-18 9-4 11m-3-4 4 4-4 3.5" stroke-linecap="round" stroke-width="1.9" fill="none" stroke="currentColor"/></symbol>
+<symbol id="plane" viewBox="0 0 24 24"><path d="M9 10 4 2h3l8 8h5q5 2 0 4h-5l-8 8H4l5-8H4l-2 2H0l1-4-1-4h2l2 2Z" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="menubar">
+ <div class="left">
+   <button class="eyes" id="trail" aria-label="Meme trail" aria-pressed="true" title="Turn the meme trail off"><i></i><i></i></button>
+   <a href="#board" class="brand" aria-label="Ismail’s desktop">ismail<span>’s desktop</span></a>
+   <button id="tidy" hidden><svg><use href="#reset"/></svg> tidy up</button>
+ </div>
+ <div class="right">
+   <button class="time" title="Switch to San Francisco time"><span><time></time> · <span id="city">london</span></span><span class="clock-photo" aria-hidden="true"><img src="memes/cheems.jpg" alt="" draggable="false"><span>meanwhile in sf</span></span></button>
+   <a href="https://github.com/ik-14" target="_blank" rel="noopener">github <svg><use href="#out"/></svg></a>
+   <a class="hello" href="https://www.linkedin.com/in/ismailkhalil1/" target="_blank" rel="noopener" aria-label="Say hi on LinkedIn">say hi <svg><use href="#out"/></svg></a>
+ </div>
+</header>
+<main>
+<section class="collection" aria-label="Ismail’s desktop">
+ <div class="board">
+  <div class="intro">
+   <h1>ismail khalil</h1>
+   <p class="hook">i’m from <a href="#home">south london</a>. i’m building <a href="#boundry">boundry</a>.</p>
+   <div class="actions">
+     <a href="#story" class="cta" aria-haspopup="dialog">read my story <svg><use href="#arrow"/></svg></a>
+     <button type="button" id="roll" aria-label="Roll for a surprise" title="surprise me">
+       <span class="die" data-face="5" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+     </button>
+     <span class="announcement" role="status"></span>
+   </div>
+  </div>
+  <a href="#grass" class="piece lawn" aria-label="Touch grass. Brush the blades or open the story about my 3D world.">
+    <span class="meadow"><canvas aria-hidden="true"></canvas></span>
+    <span class="caption">touch grass</span>
+  </a>
+  <div class="piece shoe">
+    <a href="#sneakers" class="model" aria-label="Union LA Air Jordan 1. Drag to spin or open the sneaker bot story.">
+     <span class="render" data-object="sneakers"><canvas aria-hidden="true"></canvas><span class="fallback"></span></span>
+    </a>
+    <div class="shoeFoot">
+     <div class="swatches" role="group" aria-label="Union LA Air Jordan 1 colour">
+      <button data-colour="black" aria-label="Black Toe" title="Black Toe" aria-pressed="true"></button>
+      <button data-colour="blue" aria-label="Storm Blue" title="Storm Blue" aria-pressed="false"></button>
+     </div>
+     <a class="caption" href="#sneakers">my first bot</a>
+    </div>
+  </div>
+  <div class="piece photo dinner">
+    <a class="film" href="#ramen" aria-label="Play the burnt ramen clip">
+      <span class="screen"><video muted loop playsinline preload="none" src="films/ramen.mp4" poster="films/ismail.jpg"></video><span class="circle"><svg><use href="#play"/></svg></span></span>
+    </a>
+    <a href="#whim" class="caption" aria-label="Whim. The story behind the burnt ramen.">ramen &amp; <u>whim</u></a>
+  </div>
+  <div class="piece vibes">
+   <button class="pile" aria-label="Shuffle the meme photos" title="next photo">
+    <span class="photo next"></span>
+    <span class="photo top"><img src="memes/sunshine.png" alt="Sunshine and rainbows hamster" draggable="false"><span aria-live="polite" class="caption">me most days</span></span>
+   </button>
+
+  </div>
+  <div class="piece shop"><a class="model" href="#store" aria-label="Holland and Barrett. Drag to spin or open the shop and floor plan">
+    <span class="render" data-object="store"><canvas aria-hidden="true"></canvas><span class="fallback"></span></span>
+    <span class="caption">my first job</span>
+  </a>
+  </div>
+  <div class="piece pass">
+   <a class="ticket" href="#sf" aria-label="My time in San Francisco">
+    <span class="boarding">boarding pass <b>one way</b></span>
+    <span class="route">LHR <span>⟶</span> SFO</span>
+    <span class="passenger">khalil / ismail</span>
+    <span class="barcode"></span>
+    <img draggable="false" class="monkey" src="memes/monkey.jpg" alt="Thinking monkey">
+   </a>
+   <button type="button" class="fly" aria-label="Fly a paper plane" title="fly me"><svg><use href="#plane"/></svg></button>
+
+  </div>
+ </div>
+ <footer>
+  <div><button id="resetAll"><svg><use href="#reset"/></svg> tidy up</button><span>·</span><button id="doodle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 21 1-6L17 2q1-1 2 0l3 3q1 1 0 2L9 20Z M4 15l5 5M14 5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> doodle</button><span>·</span><a href="#notes" aria-label="Personal notes">notes</a></div>
+  <a class="really" href="#ramen"><span>yes, that really was my dinner.</span><img src="memes/banana.jpg" alt="" draggable="false"></a>
+ </footer>
+ <div id="approval" role="status" hidden><img src="memes/thumbs-up.jpg" alt="Thumbs up hamster"><span>all tidy!</span></div>
+</section>
+<div hidden><span class="render" data-object="aws"><canvas aria-hidden="true"></canvas><span class="fallback">ik</span></span></div>
+<template id="story-note">
+ <article class="reading letter">
+   <a href="#sneakers" class="school-print"><img src="photos/school.webp" alt="Me at school with my laptop">me at 16</a>
+   <h2 id="detail-title" tabindex="-1">I couldn’t check out fast enough.</h2>
+   <p>At 16 I was flipping trainers on Depop. I taught myself to code to beat the queue. My <a href="#sneakers">bot</a> got me two pairs and a ban.</p>
+   <p>I was hooked. At 17 I left school to build <a href="#store">3D shops</a> at Holland &amp; Barrett. Then I worked on S3 at <a href="#aws">AWS</a>.</p>
+   <p>Now I’m figuring out how to insure robots at <a href="#boundry">Boundry</a>.</p>
+   <div class="signoff"><span class="hand">Ismail</span><button class="back">← back to my desk</button></div>
+ </article>
+</template>
+</main>
+<dialog aria-labelledby="detail-title">
+ <div class="bar"><button class="close" aria-label="Close story" title="close">×</button><span class="filename"></span><button class="dismiss">esc</button></div>
+ <div class="details"></div>
+</dialog>
+<noscript><p>Turn on JavaScript to open the stories or visit <a href="https://www.linkedin.com/in/ismailkhalil1/">my LinkedIn</a>.</p></noscript>
+<script>/*CODE*/</script>
+</body></html>
