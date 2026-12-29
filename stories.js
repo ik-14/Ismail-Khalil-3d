@@ -11,8 +11,8 @@ export const stories = {
     label: 'Holland &amp; Barrett',
     title: 'A digital twin for every store.',
     paragraphs: [
-      'I joined as an apprentice at 17. Our digital twin platform let planners test layouts in 3D copies of real stores.',
-      'Deleting a product from a shelf left its texture in memory. I fixed that leak in the renderer.',
+      'Taking the apprenticeship meant dropping out of high school at 17. I wanted to write software every day, so I did.',
+      'Our digital twin platform let planners test store layouts in 3D. I fixed a memory leak in the renderer.',
     ],
     model: true,
   },

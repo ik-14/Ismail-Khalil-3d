@@ -62,7 +62,7 @@ const html = (await readFile('page.html', 'utf8'))
   .replace('/*FONTS*/', () => fonts)
   .replace('/*CODE*/', () => code)
 await Promise.all(
-  ['films', 'memes', 'photos', 'fallback'].map((key) =>
+  ['assets', 'films', 'memes', 'photos', 'fallback'].map((key) =>
     cp(key, join(out, key), { recursive: true }),
   ),
 )

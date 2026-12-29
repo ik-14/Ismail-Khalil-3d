@@ -59,7 +59,7 @@ test('Read my story opens one short note with optional links into the desktop', 
   assert.ok(prose.split(/\s+/).length <= 70)
   assert.match(
     prose,
-    /16.*Depop.*two pairs.*ban.*17.*left high school.*apprenticeship.*Holland.*Barrett.*digital twin platform.*20.*AWS.*S3.*Boundry.*robotics/i,
+    /16.*Depop.*two pairs.*ban.*17.*choose.*high school.*dropped out.*Holland.*Barrett.*digital twin platform.*20.*AWS.*S3.*Boundry.*robotics/i,
   )
   assert.match(page, /href="#story" class="cta"[^>]*>read my story/)
   assert.equal([...page.matchAll(/class="piece /g)].length, 6)
@@ -72,7 +72,7 @@ test('Desktop stays personal and the little stories can be read at a glance', ()
     assert.ok(text(id).split(/\s+/).length <= 40, id)
   }
   assert.match(text('sneakers'), /Air Forces.*Depop.*Discord.*bot/i)
-  assert.match(text('store'), /apprentice.*digital twin platform.*3D.*renderer/)
+  assert.match(text('store'), /apprenticeship.*dropping out of high school at 17.*digital twin platform.*3D.*renderer/)
   assert.match(text('aws'), /S3.*backup.*automated.*fleet/)
   assert.match(text('sf'), /left AWS.*prototyping.*robotics/)
   assert.match(text('boundry'), /AWS.*update.*robot arm.*insured/)
@@ -85,6 +85,12 @@ test('Desktop stays personal and the little stories can be read at a glance', ()
     JSON.stringify(stories) + page + readFileSync('notebook.js', 'utf8') + app,
     /million servers|letters of intent|youngest|£5,000|promoted|bankrupt|CV|mail.google.com|docs.google.com|full story/i,
   )
+})
+test('The homepage AWS logo opens the S3 story directly', () => {
+  const intro = page.match(/<p class="hook">(.*?)<\/p>/)[1]
+  assert.match(intro, /i joined <a [^>]*href="#aws"[^>]*><img src="assets\/aws\.svg" alt="AWS"[^>]*><\/a> at 20/)
+  assert.match(readFileSync('assets/aws.svg', 'utf8'), /<svg\s/)
+  assert.equal(readRoute('#aws'), 'aws')
 })
 test('Pencil, paper plane and die are part of the board', () => {
   for (const part of ['id="roll"', 'class="fly"', 'id="doodle"']) assert.ok(page.includes(part))

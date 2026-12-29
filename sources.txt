@@ -33,6 +33,9 @@ Ismail’s personal project has its own editor. The small interactive shelf adap
 https://github.com/ik-14/retail-space-planning-ai
 
 Models and illustrations
+assets/aws.svg is the AWS logo, used to identify Ismail’s former employer.
+https://commons.wikimedia.org/wiki/File:Amazon_Web_Services_2025.svg
+
 avatar/ismail.glb combines Ismail’s 3D portrait with the idle, wave, surprise and hip-hop dance clips from his previous portfolio.
 https://github.com/ik-14/Ismail-Khalil-3d
 
