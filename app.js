@@ -76,6 +76,7 @@ function show(where) {
   const watch = story.media
   const links =
     (story.link ? external(story.link) : '') +
+    (id === 'store' ? inside('planogram', 'Try my shelf demo') : '') +
     (id === 'whim' ? inside('ramen', 'Watch the outtake') : '') +
     (id === 'boundry' ? inside('example', 'Try the factory example') : '') +
     (id === 'ramen' ? inside('whim', 'Whim') : '') +

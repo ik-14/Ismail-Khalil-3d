@@ -33,6 +33,7 @@ test('All the memories, notes and the short story are reachable from the desktop
       })
       .join(' ')
   const hashes = [...markup.matchAll(/<a\b[^>]*\bhref="(#[^"]+)"/g)].map((m) => m[1])
+  assert.match(app, /inside\('planogram', 'Try my shelf demo'\)/)
   assert.match(app, /inside\('example', 'Try the factory example'\)/)
   for (const item of [
     'board',
@@ -55,10 +56,10 @@ test('Read my story opens one short note with optional links into the desktop', 
   const prose = [...letter.matchAll(/<p>(.*?)<\/p>/g)]
     .map((m) => m[1].replace(/<[^>]+>/g, ''))
     .join(' ')
-  assert.ok(prose.split(/\s+/).length <= 60)
+  assert.ok(prose.split(/\s+/).length <= 70)
   assert.match(
     prose,
-    /16.*Depop.*two pairs.*ban.*17.*left school.*Holland.*Barrett.*S3.*AWS.*robots.*Boundry/,
+    /16.*Depop.*two pairs.*ban.*17.*left high school.*apprenticeship.*Holland.*Barrett.*digital twin platform.*20.*AWS.*S3.*Boundry.*robotics/i,
   )
   assert.match(page, /href="#story" class="cta"[^>]*>read my story/)
   assert.equal([...page.matchAll(/class="piece /g)].length, 6)
@@ -70,13 +71,16 @@ test('Desktop stays personal and the little stories can be read at a glance', ()
   for (const id of Object.keys(stories)) {
     assert.ok(text(id).split(/\s+/).length <= 40, id)
   }
-  assert.match(text('sneakers'), /Depop.*Air Forces.*Discord.*bot/i)
-  assert.match(text('store'), /leaving school.*red jumper.*apprenticeship/)
-  assert.match(text('aws'), /S3.*watch them try/)
-  assert.match(text('sf'), /One idea.*shop.*pay/)
-  assert.match(text('boundry'), /AWS.*update.*arms.*insurance/)
+  assert.match(text('sneakers'), /Air Forces.*Depop.*Discord.*bot/i)
+  assert.match(text('store'), /apprentice.*digital twin platform.*3D.*renderer/)
+  assert.match(text('aws'), /S3.*backup.*automated.*fleet/)
+  assert.match(text('sf'), /left AWS.*prototyping.*robotics/)
+  assert.match(text('boundry'), /AWS.*update.*robot arm.*insured/)
   assert.match(text('grass'), /grass looking perfect now.*Two weeks later/)
-  assert.match(page, /south london.*boundry/)
+  const intro = page.match(/<p class="hook">(.*?)<\/p>/)[1]
+  assert.match(intro, /dropped out of high school at 17.*now i’m building.*#boundry/)
+  assert.doesNotMatch(intro, /south london/i)
+  assert.doesNotMatch(page + JSON.stringify(stories), /3D shops/i)
   assert.doesNotMatch(
     JSON.stringify(stories) + page + readFileSync('notebook.js', 'utf8') + app,
     /million servers|letters of intent|youngest|£5,000|promoted|bankrupt|CV|mail.google.com|docs.google.com|full story/i,
@@ -276,7 +280,7 @@ test('Photo tabs have a complete set of local images, without the onboarding pag
 test('Planogram AI is a separate project that links to Ismail’s own repository', () => {
   assert.equal(readRoute('#planogram'), 'planogram')
   assert.match(app, /https:\/\/github.com\/ik-14\/retail-space-planning-ai/)
-  assert.ok(stories.store.paragraphs.some((line) => line.includes('href="#planogram"')))
+  assert.match(app, /id === 'store' .*inside\('planogram'/)
 })
 test('Each store produces a different 4×8 shelf with 32 unique positions', () => {
   const layouts = storeProfiles.map((profile) => stock(profile))

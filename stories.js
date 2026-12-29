@@ -3,24 +3,25 @@ export const stories = {
     label: 'Trainers',
     title: 'From Depop to Discord.',
     paragraphs: [
-      'My first Depop sale was nearly £50 for my old Air Forces. When I got into limited releases, a guy on Discord helped me get started on my first bot.',
+      'I sold my old Air Forces for nearly £50 on Depop. I started flipping trainers, but limited releases sold out before I could check out. A developer on Discord helped me get started on my own bot.',
     ],
     model: true,
   },
   store: {
     label: 'Holland &amp; Barrett',
-    title: 'My dad’s red jumper.',
+    title: 'A digital twin for every store.',
     paragraphs: [
-      'I still remember what I wore to tell my head of year I was leaving school. Blue chinos and my dad’s red jumper.',
-      'I’d landed an apprenticeship building 3D shops. I still <a href="#planogram">play with the shelves</a>.',
+      'I joined as an apprentice at 17. Our digital twin platform let planners test layouts in 3D copies of real stores.',
+      'Deleting a product from a shelf left its texture in memory. I fixed that leak in the renderer.',
     ],
     model: true,
   },
   aws: {
     label: 'AWS',
-    title: 'I missed the shop.',
+    title: 'When a server fails.',
     paragraphs: [
-      'At AWS I worked on S3. I missed sitting next to the people who used our 3D shops. They’d point at something annoying, I’d fix it and watch them try again.',
+      'On S3, one kind of failure meant an engineer had to switch to a backup by hand.',
+      'I automated that switch, and we rolled it out across the S3 fleet.',
     ],
     model: true,
   },
@@ -35,9 +36,10 @@ export const stories = {
   },
   sf: {
     label: 'San Francisco',
-    title: 'A few weeks in SF.',
+    title: 'What should I build next?',
     paragraphs: [
-      'I left AWS for <a href="https://www.join-thebridge.com/" target="_blank" rel="noopener noreferrer">The Bridge</a> at <a href="https://www.joinef.com/" target="_blank" rel="noopener noreferrer">Entrepreneurs First</a>. One idea I tried was figuring out why people leave shops empty-handed. I couldn’t find a retailer who’d pay for it.',
+      'I left AWS for <a href="https://www.join-thebridge.com/" target="_blank" rel="noopener noreferrer">The Bridge</a> at <a href="https://www.joinef.com/" target="_blank" rel="noopener noreferrer">Entrepreneurs First</a> in San Francisco.',
+      'After prototyping tools for growth teams and retailers, I realised I wanted to work on something just taking off. That led me to <a href="#boundry">robotics</a>.',
     ],
     link: [
       'Read the post',
@@ -46,9 +48,10 @@ export const stories = {
   },
   boundry: {
     label: 'Boundry',
-    title: 'What if the servers had arms?',
+    title: 'Who insures a fleet of robots?',
     paragraphs: [
-      'At AWS I’d think about how far a bad update could spread. What if it reached a thousand robot arms? That question got me into robot insurance.',
+      'At AWS I thought a lot about how far one bad update could spread. If it reached every robot arm in a factory, it could stop the whole production line.',
+      'I started Boundry to help robotics companies get insured.',
     ],
     media: 'boundry',
     link: ['See Boundry', 'https://tryboundry.com/'],

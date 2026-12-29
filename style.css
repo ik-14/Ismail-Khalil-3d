@@ -1173,7 +1173,11 @@ footer button {
   }
   .hook {
     font-size: 4.13cqw;
-    margin: 2.7cqw 0 0;
+    line-height: 1.35;
+    margin: 1.9cqw 0 0;
+  }
+  .hook span {
+    display: block;
   }
   .actions .cta {
     font-size: max(12px, 3.4cqw);
@@ -1277,6 +1281,8 @@ footer button {
   .menubar .right {
     gap: 8px;
   }
+}
+@media (max-width: 460px) {
   footer {
     padding-inline: 9px;
   }
