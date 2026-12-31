@@ -6,7 +6,7 @@
   "rewrites": [
     {
       "source": "/planogram-app",
-      "destination": "https://retail-space-planning-ai.vercel.app/?embed=1"
+      "destination": "https://retail-space-planning-ai.vercel.app/"
     },
     {
       "source": "/assets/index-:file",

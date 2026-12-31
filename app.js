@@ -738,7 +738,7 @@ function makeTabs(id, art, entry) {
             editor.onload = null
             if (!editor.contentDocument?.getElementById('root')) editor.src = direct
           }
-          editor.src = '/planogram-app'
+          editor.src = '/planogram-app?embed=1'
         } else editor.src = direct
       }
       project.hidden = !isProject

@@ -287,11 +287,11 @@ test('Planogram AI opens beside its story with a full editor link', () => {
   assert.match(app, /id === 'store' .*inside\('planogram'/)
   assert.match(app, /editor.title = 'Interactive 3D planogram'/)
   assert.match(app, /if \(isProject && !editor.hasAttribute\('src'\)\)/)
-  assert.ok(app.includes("editor.src = '/planogram-app'"))
+  assert.ok(app.includes("editor.src = '/planogram-app?embed=1'"))
   const { rewrites } = JSON.parse(readFileSync('vercel.json', 'utf8'))
   const routes = new Map(rewrites.map(({ source, destination }) => [source, destination]))
   const project = 'https://retail-space-planning-ai.vercel.app/'
-  assert.equal(routes.get('/planogram-app'), project + '?embed=1')
+  assert.equal(routes.get('/planogram-app'), project)
   assert.equal(routes.get('/assets/index-:file'), project + 'assets/index-:file')
   assert.ok(app.includes(project + '?embed=1'))
   assert.ok(app.includes("external(['Open full editor', 'https://retail-space-planning-ai.vercel.app/'])"))
