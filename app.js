@@ -1,7 +1,6 @@
 import { mountFlight } from './flight.js'
 import { mountDoodle } from './doodle.js'
 import { mountDie } from './surprise.js'
-import { mountShelf } from './shelf/index.js'
 import { snapshots } from './photos.js'
 import { mountExample } from './example.js'
 import { mountNote } from './notebook.js'
@@ -76,7 +75,7 @@ function show(where) {
   const watch = story.media
   const links =
     (story.link ? external(story.link) : '') +
-    (id === 'store' ? inside('planogram', 'Try my shelf demo') : '') +
+    (id === 'store' ? inside('planogram', 'Try Planogram AI') : '') +
     (id === 'whim' ? inside('ramen', 'Watch the outtake') : '') +
     (id === 'boundry' ? inside('example', 'Try the factory example') : '') +
     (id === 'ramen' ? inside('whim', 'Whim') : '') +
@@ -265,7 +264,7 @@ document.addEventListener('click', (e) => {
     ['store', 'planogram'].includes(previous) &&
     ['store', 'planogram'].includes(target)
   ) {
-    one('[data-kind="' + (target === 'store' ? 'object' : 'shelf') + '"]', details).click()
+    one('[data-kind="' + (target === 'store' ? 'object' : 'planogram') + '"]', details).click()
     dialog.scrollTop = 0
     return
   }
@@ -631,11 +630,10 @@ function makeTabs(id, art, entry) {
       { store: 'Shop', sneakers: 'Jordan 1', aws: 'Avatar', sf: 'Ticket', whim: 'Demo day' }[id],
     ],
   ]
-  if (id === 'store') options.push(['shelf', 'Planogram AI'])
+  if (id === 'store') options.push(['planogram', 'Planogram AI'])
   options.push(['photos', 'Photos'])
   const original = [...art.children]
-  const shelf = document.createElement('div')
-  shelf.className = 'shelf-holder'
+  let editor
   const album = document.createElement('div')
   album.className = 'snapshots'
   const list = snapshots[id]
@@ -690,18 +688,25 @@ function makeTabs(id, art, entry) {
     .map(([key, name]) => '<button data-kind="' + key + '">' + name + '</button>')
     .join('')
   art.prepend(choices)
-  art.append(shelf, album)
+  art.append(album)
   let project
   if (id === 'store') {
+    editor = document.createElement('iframe')
+    editor.className = 'planogram'
+    editor.title = 'Interactive 3D planogram'
+    editor.referrerPolicy = 'no-referrer'
+    editor.hidden = true
+    art.append(editor)
     project = document.createElement('div')
-    project.className = 'reading shelf-story'
+    project.className = 'reading'
     project.innerHTML =
       '<div class="eyebrow">Side project &nbsp;/&nbsp; Planogram AI</div>' +
       '<h2 id="project-title" tabindex="-1">What goes on the shelf?</h2>' +
-      '<p>How much sunscreen would you put in a corner shop? What if the shop was by the sea?</p>' +
-      '<p>Switch locations to restock the shelves.</p>' +
+      '<p>I built this while thinking about how AI could lay out a shop. Would you give sun cream as much shelf space in the city as you would by the sea?</p>' +
+      '<p>Try a different location, or drag a product into a gap.</p>' +
       '<div class="links">' +
-      external(['Planogram AI on GitHub', 'https://github.com/ik-14/retail-space-planning-ai']) +
+      external(['Open full editor', 'https://retail-space-planning-ai.vercel.app/']) +
+      external(['GitHub', 'https://github.com/ik-14/retail-space-planning-ai']) +
       '</div>' +
       '<div class="ending"><button class="return-board">back to ' +
       backLabel() +
@@ -718,12 +723,15 @@ function makeTabs(id, art, entry) {
       if (!base && node.matches('video')) node.pause()
     }
     if (borrowed) borrowed.hidden = !base
-    shelf.hidden = kind !== 'shelf'
     album.hidden = kind !== 'photos'
-    if (!shelf.hidden && !shelf.childNodes.length) mountShelf(shelf)
     if (!album.hidden) putPhoto(at)
     if (project) {
-      const isProject = kind === 'shelf'
+      const isProject = kind === 'planogram'
+      // Load the real project only on the first visit. Keep edits between tabs.
+      editor.hidden = !isProject
+      if (isProject && !editor.hasAttribute('src')) {
+        editor.src = 'https://retail-space-planning-ai.vercel.app/?embed=1'
+      }
       project.hidden = !isProject
       one('.reading', details).hidden = isProject
       dialog.setAttribute('aria-labelledby', isProject ? 'project-title' : 'detail-title')
@@ -739,9 +747,9 @@ function makeTabs(id, art, entry) {
     for (const button of choices.children)
       button.setAttribute('aria-pressed', String(button.dataset.kind === kind))
     one('.filename').textContent =
-      kind === 'shelf' ? 'planogram-ai' : kind === 'photos' ? 'photos / ' + id : filename
+      kind === 'planogram' ? 'planogram-ai' : kind === 'photos' ? 'photos / ' + id : filename
   }
   const filename = one('.filename').textContent
   for (const button of choices.children) button.onclick = () => pick(button.dataset.kind)
-  pick(entry === 'planogram' ? 'shelf' : ['whim', 'sf', 'aws'].includes(id) ? 'photos' : 'object')
+  pick(entry === 'planogram' ? 'planogram' : ['whim', 'sf', 'aws'].includes(id) ? 'photos' : 'object')
 }

@@ -29,7 +29,8 @@ photos/barcelona-shoes.webp is from Ismail’s Barcelona album, June 2026.
 photos/whim.webp, photos/whim-meeting.webp and photos/whim-working.webp are from 4 July 2026. The group selfie matches the Whim album.
 
 Planogram AI
-Ismail’s personal project has its own editor. The small interactive shelf adapts its product data, store profiles and placement function for a single illustrated bay. It uses no Holland & Barrett software, store data or layouts.
+The shop embeds the live deployment of Ismail’s Planogram AI project. The app uses no Holland & Barrett software, store data or layouts.
+https://retail-space-planning-ai.vercel.app/
 https://github.com/ik-14/retail-space-planning-ai
 
 Models and illustrations

@@ -1,6 +1,6 @@
 # Ismail’s desktop
 
-Open **dist/index.html** in a current browser. Keep the rest of the dist folder beside it. The board works offline. Only the external links need a connection.
+Open **dist/index.html** in a current browser. Keep the rest of the dist folder beside it. The board works offline. The live Planogram AI editor and external links need an internet connection.
 
 ## Explore the board
 
@@ -11,7 +11,7 @@ Open **dist/index.html** in a current browser. Keep the rest of the dist folder 
 - Open **notes** in the footer and choose **home** to read about South London. Try tapping the basketball.
 - In Boundry, follow **Try the factory example** for a fictional factory example. Drag the slider to change how many circuit boards may need checking. The illustration and numbers contain no customer information.
 - Spin the Union LA Air Jordan 1 and try its Black Toe and Storm Blue colourways. The shoe represents Ismail’s favourite pair. It isn't a record of which shoes his bot bought.
-- Spin the shop, open its floor plan or choose **Try my shelf demo** to try Planogram AI. The shelf demo adapts the product catalogue, store profiles and placement logic from [Ismail’s project](https://github.com/ik-14/retail-space-planning-ai). Seaside, City and Suburbs each fill one illustrated bay with 32 positions. The full 3D editor lives in the linked repository. The miniature shop and floor plan are illustrations. No H&B production software, data or layouts are included.
+- Spin the shop, open the floor plan or choose **Try Planogram AI**. The [live 3D project](https://retail-space-planning-ai.vercel.app/?embed=1) opens beside the story, already stocked. Change locations, switch views or move a product. Your changes last while you explore the tabs and reset when you close the story. **Open full editor** opens the standalone project. No H&B production software, data or layouts are included.
 - Select the **AWS** logo under Ismail’s name or the AWS link in the note to open the S3 story. Select **Avatar** to turn the 3D model. In the detail windows, focus a model and use the left and right arrow keys to rotate it. Home restores the starting angle. Devices without WebGL show static pictures.
 - Select the dinner photograph for the ramen clip. The caption opens the Whim story and its photos. Select **Demo day** to view the video controls. Audio never starts automatically.
 - Open a **Photos** tab and use the arrows or swipe to browse. The ticket opens the move to San Francisco. The **boundry** link beneath Ismail’s name opens the video.
@@ -40,7 +40,6 @@ Visit [the local server](http://127.0.0.1:4173/#board). The folder **dist** is t
 | doodle.js, flight.js, faces.js and surprise.js | Pencil, paper plane and the six surprises |
 | app.js | Navigation, gallery tabs, desktop controls and memes |
 | models.js, shop.js, sneaker.js, avatar.js and plan.js | 3D objects and interactions |
-| shelf/ | The adapted store logic and illustrated shelf |
 | board.test.js and build.mjs | Tests and static export |
 
 The main addresses are #board, #story, #sneakers, #store, #planogram, #aws, #whim, #ramen, #sf, #boundry, #example, #grass, #notes, #home and #basketball.

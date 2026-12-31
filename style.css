@@ -1361,15 +1361,15 @@ dialog {
 .art .peer {
   top: 60px;
 }
-.art .shelf-holder {
-  width: 97%;
-  margin: auto;
-}
-.art .shelf-holder svg.shelf-unit {
-  max-height: min(302px, calc(90dvh - 248px));
-}
-.art[data-view='shelf'] {
+.art.store[data-view='planogram'] {
   min-height: min(500px, calc(90dvh - 43px));
+}
+.art .planogram {
+  position: absolute;
+  inset: 58px 0 0;
+  width: 100%;
+  height: calc(100% - 58px);
+  border: 0;
 }
 .snapshots {
   text-align: center;
@@ -1449,14 +1449,12 @@ h2 {
     font-size: 11px;
     min-height: 34px;
   }
-  .art[data-view='shelf'] {
-    min-height: 0;
+  .art.store[data-view='planogram'] {
+    min-height: clamp(315px, 47svh, 420px);
   }
-  .art .shelf-holder {
-    max-width: min(410px, 48svh);
-  }
-  .art .shelf-holder svg.shelf-unit {
-    max-height: min(31svh, 280px);
+  .art .planogram {
+    top: 46px;
+    height: calc(100% - 46px);
   }
   .snapshots figure {
     padding: 5px;
@@ -1492,11 +1490,5 @@ h2 {
   .art .render {
     height: 220px;
     max-height: none;
-  }
-  .art .shelf-holder svg.shelf-unit {
-    max-height: 215px;
-  }
-  .art[data-view='shelf'] {
-    min-height: 400px;
   }
 }

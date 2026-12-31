@@ -33,7 +33,7 @@ test('All the memories, notes and the short story are reachable from the desktop
       })
       .join(' ')
   const hashes = [...markup.matchAll(/<a\b[^>]*\bhref="(#[^"]+)"/g)].map((m) => m[1])
-  assert.match(app, /inside\('planogram', 'Try my shelf demo'\)/)
+  assert.match(app, /inside\('planogram', 'Try Planogram AI'\)/)
   assert.match(app, /inside\('example', 'Try the factory example'\)/)
   for (const item of [
     'board',
@@ -252,8 +252,6 @@ for (const [key, make, width] of [
 }
 
 import { snapshots } from './photos.js'
-import { stock } from './shelf/index.js'
-import { storeProfiles } from './shelf/engine.js'
 import { readdirSync } from 'node:fs'
 
 test('The board keeps the little interactions and leaves the Whim player in its story', () => {
@@ -283,27 +281,15 @@ test('Photo tabs have a complete set of local images, without the onboarding pag
     'photos/barcelona-shoes.webp',
   ])
 })
-test('Planogram AI is a separate project that links to Ismail’s own repository', () => {
+test('Planogram AI opens beside its story with a full editor link', () => {
   assert.equal(readRoute('#planogram'), 'planogram')
-  assert.match(app, /https:\/\/github.com\/ik-14\/retail-space-planning-ai/)
+  assert.equal(readRoute('#store'), 'store')
   assert.match(app, /id === 'store' .*inside\('planogram'/)
-})
-test('Each store produces a different 4×8 shelf with 32 unique positions', () => {
-  const layouts = storeProfiles.map((profile) => stock(profile))
-  assert.equal(layouts.length, 3)
-  assert.equal(
-    new Set(layouts.map((layout) => layout.map((item) => item.product.id).join())).size,
-    3,
-  )
-  for (const products of layouts) {
-    assert.equal(products.length, 32)
-    const grid = products.map(({ row, column }) => row * 8 + column)
-    assert.deepEqual(
-      grid.sort((a, b) => a - b),
-      Array.from({ length: 32 }, (_, i) => i),
-    )
-  }
-  for (const [i, category] of ['suncare', 'beverages', 'household'].entries()) {
-    assert.equal(layouts[i].filter((p) => p.product.category === category).length, 8)
-  }
+  assert.match(app, /editor.title = 'Interactive 3D planogram'/)
+  assert.match(app, /if \(isProject && !editor.hasAttribute\('src'\)\)/)
+  assert.ok(app.includes("editor.src = 'https://retail-space-planning-ai.vercel.app/?embed=1'"))
+  assert.ok(app.includes("external(['Open full editor', 'https://retail-space-planning-ai.vercel.app/'])"))
+  assert.ok(app.includes('https://github.com/ik-14/retail-space-planning-ai'))
+  assert.ok(app.includes('What goes on the shelf?'))
+  assert.match(css, /\.art \.planogram \{/)
 })

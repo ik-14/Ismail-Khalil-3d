@@ -48,7 +48,6 @@ const css = (
   await Promise.all(
     [
       'style.css',
-      'shelf/style.css',
       'desk.css',
       'example.css',
       'flight.css',
