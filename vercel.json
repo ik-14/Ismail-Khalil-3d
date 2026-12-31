@@ -2,5 +2,19 @@
   "framework": null,
   "installCommand": "npm ci",
   "buildCommand": "npm test && npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/planogram-app",
+      "destination": "https://retail-space-planning-ai.vercel.app/?embed=1"
+    },
+    {
+      "source": "/assets/index-:file",
+      "destination": "https://retail-space-planning-ai.vercel.app/assets/index-:file"
+    },
+    {
+      "source": "/favicon.svg",
+      "destination": "https://retail-space-planning-ai.vercel.app/favicon.svg"
+    }
+  ]
 }

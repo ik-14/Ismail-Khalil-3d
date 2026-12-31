@@ -42,6 +42,8 @@ Visit [the local server](http://127.0.0.1:4173/#board). The folder **dist** is t
 | models.js, shop.js, sneaker.js, avatar.js and plan.js | 3D objects and interactions |
 | board.test.js and build.mjs | Tests and static export |
 
+Vercel forwards /planogram-app and the editor’s hashed assets to the live Planogram AI deployment. Local exports load the app directly.
+
 The main addresses are #board, #story, #sneakers, #store, #planogram, #aws, #whim, #ramen, #sf, #boundry, #example, #grass, #notes, #home and #basketball.
 
 ## Before publishing

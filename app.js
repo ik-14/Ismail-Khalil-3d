@@ -730,7 +730,16 @@ function makeTabs(id, art, entry) {
       // Load the real project only on the first visit. Keep edits between tabs.
       editor.hidden = !isProject
       if (isProject && !editor.hasAttribute('src')) {
-        editor.src = 'https://retail-space-planning-ai.vercel.app/?embed=1'
+        // Serve the live app under the portfolio domain so mobile browsers
+        // agree on the size of the canvas. Static exports have no Vercel routes.
+        const direct = 'https://retail-space-planning-ai.vercel.app/?embed=1'
+        if (location.protocol === 'https:') {
+          editor.onload = () => {
+            editor.onload = null
+            if (!editor.contentDocument?.getElementById('root')) editor.src = direct
+          }
+          editor.src = '/planogram-app'
+        } else editor.src = direct
       }
       project.hidden = !isProject
       one('.reading', details).hidden = isProject
