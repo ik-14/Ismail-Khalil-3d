@@ -633,7 +633,7 @@ function makeTabs(id, art, entry) {
   if (id === 'store') options.push(['planogram', 'Planogram AI'])
   options.push(['photos', 'Photos'])
   const original = [...art.children]
-  let editor
+  let editor, expandEditor, setExpanded
   const album = document.createElement('div')
   album.className = 'snapshots'
   const list = snapshots[id]
@@ -696,16 +696,28 @@ function makeTabs(id, art, entry) {
     editor.title = 'Interactive 3D planogram'
     editor.referrerPolicy = 'no-referrer'
     editor.hidden = true
-    art.append(editor)
+    expandEditor = document.createElement('button')
+    expandEditor.className = 'expand-editor'
+    setExpanded = (value) => {
+      art.classList.toggle('expanded', value)
+      expandEditor.setAttribute('aria-pressed', String(value))
+      const label = value ? 'Show story' : 'Expand editor'
+      expandEditor.textContent = label
+      expandEditor.setAttribute('aria-label', label)
+      dialog.scrollTop = 0
+    }
+    setExpanded(false)
+    expandEditor.onclick = () => setExpanded(!art.classList.contains('expanded'))
+    art.append(expandEditor, editor)
     project = document.createElement('div')
     project.className = 'reading'
     project.innerHTML =
       '<div class="eyebrow">Side project &nbsp;/&nbsp; Planogram AI</div>' +
       '<h2 id="project-title" tabindex="-1">What goes on the shelf?</h2>' +
       '<p>I built this while thinking about how AI could lay out a shop. Would you give sun cream as much shelf space in the city as you would by the sea?</p>' +
-      '<p>Try a different location, or drag a product into a gap.</p>' +
+      '<p>Hover over a product to see what it is. Try adding a bay or moving a few things around.</p>' +
       '<div class="links">' +
-      external(['Open full editor', 'https://retail-space-planning-ai.vercel.app/']) +
+      external(['Open standalone app', 'https://retail-space-planning-ai.vercel.app/']) +
       external(['GitHub', 'https://github.com/ik-14/retail-space-planning-ai']) +
       '</div>' +
       '<div class="ending"><button class="return-board">back to ' +
@@ -728,6 +740,8 @@ function makeTabs(id, art, entry) {
     if (project) {
       const isProject = kind === 'planogram'
       // Load the real project only on the first visit. Keep edits between tabs.
+      if (!isProject && art.classList.contains('expanded')) setExpanded(false)
+      expandEditor.hidden = !isProject
       editor.hidden = !isProject
       if (isProject && !editor.hasAttribute('src')) {
         // Serve the live app under the portfolio domain so mobile browsers
